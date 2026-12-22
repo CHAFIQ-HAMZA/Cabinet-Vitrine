@@ -1,0 +1,1 @@
+if(document.currentScript?.isConnected)document.currentScript.replaceWith(document.createTextNode("GUIDE ILLUSTRÉ / DÉCEMBRE 2026 Manuel d’utilisation · Du premier dossier au règlement des honoraires, suivez un cas pratique dans Cabinet. VERSION D’ÉVALUATION Données fictives uniquement"));

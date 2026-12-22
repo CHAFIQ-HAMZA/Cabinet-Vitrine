@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52">
+  <path d="M3 49V24a21 21 0 0 1 42 0v25Z" fill="#542837" stroke="#542837" stroke-width="2"/>
+  <path d="M7 45V24a17 17 0 0 1 34 0v21Z" fill="none" stroke="#ddba87" stroke-width="1.2"/>
+  <text x="23" y="36" fill="#f6d6a6" font-family="Georgia,serif" font-style="italic" text-anchor="middle" font-size="30">C</text>
+</svg>
