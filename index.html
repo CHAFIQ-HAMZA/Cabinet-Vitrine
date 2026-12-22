@@ -22,6 +22,7 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.2C9.8 4.3 6 3.6 2 4.3v15c3.9-.7 7.5 0 10 1.6 2.5-1.6 6.1-2.3 10-1.6v-15c-4-.7-7.8 0-10 1.9Zm0 0v14.4"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5M7 10.5h7M10.5 7v7"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
@@ -168,11 +169,19 @@
 
   <dialog id="tour" aria-labelledby="demo-title">
     <div class="dialog-head"><span class="eyebrow" id="demo-title">Visite guidée</span>
+      <button class="tour-zoom" type="button" aria-pressed="false" aria-label="Agrandir la capture"><svg aria-hidden="true"><use href="#zoom"/></svg><span>Agrandir</span></button>
       <button class="icon-button" type="button" data-close aria-label="Fermer la visite"><svg aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
-    <div class="demo-stage"><button type="button" aria-label="Agrandir la capture" aria-pressed="false"><img alt="" width="2760" height="1800"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></button></div>
+    <div class="demo-stage" role="region" aria-label="Capture de la visite" tabindex="-1"><button type="button" aria-label="Agrandir la capture" aria-pressed="false"><img alt="" width="2760" height="1800"></button></div>
     <div class="demo-meta"><div aria-live="polite"><h3></h3><p></p></div></div>
-    <div class="demo-controls"><button type="button" class="icon-button" id="back" aria-label="Étape précédente"><svg class="backwards" aria-hidden="true"><use href="#chevron"/></svg></button><select class="step-nav" aria-label="Choisir une étape de la visite"></select><button type="button" id="next" class="button primary"><span>Suivant</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    <div class="demo-controls">
+      <button type="button" class="button" id="back" aria-label="Étape précédente"><svg class="backwards" aria-hidden="true"><use href="#arrow"/></svg><span>Précédent</span></button>
+      <div class="picker">
+        <select class="step-nav" aria-label="Choisir une étape de la visite"></select>
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </div>
+      <button type="button" id="next" class="button primary"><span>Suivant</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
   </dialog>
 
   <dialog id="reader" aria-labelledby="guide-title">
@@ -180,8 +189,11 @@
       <button class="icon-button" type="button" data-close aria-label="Fermer le manuel"><svg aria-hidden="true"><use href="#cross"/></svg></button>
     </div>
     <div class="reader-tools">
-      <button class="icon-button" type="button" data-goto="2" aria-label="Sommaire" title="Sommaire"><svg aria-hidden="true"><use href="#list"/></svg></button>
-      <select id="chapter" aria-label="Choisir une page"></select>
+      <button class="icon-button" type="button" data-goto="2" aria-label="Sommaire" title="Sommaire"><svg aria-hidden="true"><use href="#list"/></svg><span>Sommaire</span></button>
+      <div class="picker">
+        <select id="chapter" aria-label="Choisir une page"></select>
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </div>
       <button class="icon-button" type="button" id="less" aria-label="Réduire le zoom"><svg aria-hidden="true"><use href="#minus"/></svg></button>
       <button class="icon-button" type="button" id="fit" aria-label="Afficher la page entière" title="Page entière"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       <button class="icon-button" type="button" id="more" aria-label="Zoom avant"><svg aria-hidden="true"><use href="#plus"/></svg></button>

@@ -27,14 +27,20 @@ function menu(open) {
   toggle.setAttribute('aria-expanded', String(open))
   toggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu')
 }
-toggle.onclick=()=>menu(!nav.classList.contains('open'))
+toggle.onclick=e=>{
+  const open=!nav.classList.contains('open')
+  menu(open)
+  // The mobile menu precedes its trigger in the header's tab order.
+  if(open && e.detail===0)navLinks[0].focus()
+}
 document.addEventListener('click',e=>{if(!toggle.contains(e.target)) menu(false)})
 document.addEventListener('focusin',e=>{if(!one('.masthead').contains(e.target)) menu(false)})
 matchMedia('(min-width:801px)').addEventListener('change',()=>menu(false))
 const navLinks=all('nav a')
 function currentSection() {
   const cursor=one('.masthead').offsetHeight+100
-  const active=navLinks.filter(a=>one(a.hash).getBoundingClientRect().top<=cursor).at(-1)
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1
+  const active=atEnd?navLinks.at(-1):navLinks.filter(a=>one(a.hash).getBoundingClientRect().top<=cursor).at(-1)
   for(const link of navLinks){
     link.classList.toggle('active',link===active)
     if(link===active) link.setAttribute('aria-current','location')
@@ -42,6 +48,7 @@ function currentSection() {
   }
 }
 window.addEventListener('scroll',currentSection,{passive:true})
+window.addEventListener('resize',currentSection)
 currentSection()
 
 const steps=[
@@ -191,17 +198,38 @@ for(const dialog of [tour, reader]) {
     if(e.target===dialog && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom))dialog.close()
   })
 }
-const demoStage=one('.demo-stage'), enlarge=one('button',demoStage)
+// Keep keyboard focus in the same group when the first or last item is reached.
+function limitButtons(previous,next,atStart,atEnd) {
+  const active=document.activeElement
+  previous.disabled=atStart
+  next.disabled=atEnd
+  if(active===previous && atStart)next.focus({preventScroll:true})
+  if(active===next && atEnd)previous.focus({preventScroll:true})
+}
+const demoStage=one('.demo-stage'), enlarge=one('button',demoStage), zoomControl=one('.tour-zoom')
 let step=0
 const stepInput=one('.step-nav')
 steps.forEach((s,i)=>stepInput.add(new Option((i+1)+' / '+steps.length+' · '+s[1],i)))
 stepInput.onchange=()=>showStep(Number(stepInput.value))
-function zoomDemo(on) {
-  enlarge.setAttribute('aria-pressed',String(on))
-  enlarge.setAttribute('aria-label', on?'Réduire la capture':'Agrandir la capture')
-  demoStage.scrollTo(on ? demoStage.scrollWidth*.16 : 0,0)
+function zoomDemo(on,event) {
+  const action=on?'Réduire':'Agrandir'
+  const image=one('img',demoStage)
+  const rect=image.getBoundingClientRect()
+  const scale=Math.min(rect.width/2760,rect.height/1800)
+  const pointer=on && event?.detail && event.currentTarget===enlarge && scale>0
+  const x=pointer ? .5+(event.clientX-rect.left-rect.width/2)/(2760*scale) : .5
+  const y=pointer ? .5+(event.clientY-rect.top-rect.height/2)/(1800*scale) : .5
+  for(const button of [enlarge,zoomControl]){
+    button.setAttribute('aria-pressed',String(on))
+    button.setAttribute('aria-label',action+' la capture')
+  }
+  one('span',zoomControl).textContent=action
+  one('use',zoomControl).setAttribute('href',on?'#expand':'#zoom')
+  demoStage.scrollTo(on?x*image.offsetWidth-demoStage.clientWidth/2:0,
+                     on?y*image.offsetHeight-demoStage.clientHeight/2:0)
+  if(on)demoStage.focus({preventScroll:true})
 }
-enlarge.onclick=()=>zoomDemo(enlarge.getAttribute('aria-pressed')!=='true')
+enlarge.onclick=zoomControl.onclick=e=>zoomDemo(enlarge.getAttribute('aria-pressed')!=='true',e)
 function showStep(i){
   step=clamp(i,0,steps.length-1)
   zoomDemo(false)
@@ -211,7 +239,8 @@ function showStep(i){
   img.alt='Aperçu de Cabinet · '+heading
   one('.demo-meta h3').textContent=heading
   one('.demo-meta p').textContent=desc
-  one('#back').disabled=!step
+  one('.demo-meta').scrollTop=0
+  limitButtons(one('#back'),one('#next'),!step,false)
   one('#next span').textContent=step===steps.length-1?'Terminer':'Suivant'
   stepInput.value=String(step)
 }
@@ -226,22 +255,29 @@ one('#next').onclick=()=>step===steps.length-1?tour.close():showStep(step+1)
 const sheet=one('.page-sheet'), stage=one('.reader-stage'), chapter=one('#chapter')
 const pageNumber=n=>String(n).padStart(2,'0')
 let page=1,zoom=1
-guidePages.forEach((item,i)=>chapter.add(new Option(pageNumber(i+1)+'   '+item.title,i+1)))
+guidePages.forEach((item,i)=>chapter.add(new Option(pageNumber(i+1)+' · '+item.title,i+1)))
+// Remember the center in page coordinates, including the margins of a fitted sheet.
+let center=[.5,.5]
+function rememberCenter() {
+  if(!reader.open || !sheet.offsetWidth)return
+  const frame=stage.getBoundingClientRect(), paper=sheet.getBoundingClientRect()
+  center=[(frame.left+frame.width/2-paper.left)/paper.width,(frame.top+frame.height/2-paper.top)/paper.height]
+}
+stage.addEventListener('scroll',rememberCenter,{passive:true})
 function layoutPage(target=null) {
   const w=stage.clientWidth,h=stage.clientHeight
   if(!w||!h)return
-  const natural=Math.min(w-24,(h-26)*1308/1850)
+  const natural=Math.max(1,Math.min(w-24,(h-26)*1308/1850))
   if(target)zoom=clamp((w-20)/(natural*target[2]/100),1,4.5)
   sheet.style.width=Math.round(natural*zoom)+'px'
-  one('#less').disabled=zoom<=1
-  one('#more').disabled=zoom>=4.5
+  limitButtons(one('#less'),one('#more'),zoom<=1,zoom>=4.5)
   if(target) {
     const [x,y,sw,sh]=target
-    stage.scrollTo((x+sw/2)*sheet.offsetWidth/100-w/2,(y+sh/2)*sheet.offsetHeight/100-h/2)
-  }else stage.scrollTo(0,0)
+    center=[(x+sw/2)/100,(y+sh/2)/100]
+  }else if(zoom===1)center=[.5,.5]
+  stage.scrollTo(center[0]*sheet.offsetWidth-w/2,center[1]*sheet.offsetHeight-h/2)
 }
 function guide(n){
-  const oldPage=page
   page=clamp(n,1,guidePages.length)
   chapter.value=String(page)
   const item=guidePages[page-1], img=one('img',sheet)
@@ -253,8 +289,7 @@ function guide(n){
   snippet.src='assets/guide/'+pageNumber(page)+'.js'
   transcript.replaceChildren(snippet)
   one('.reader-bottom span').textContent='Page '+page+' sur '+guidePages.length
-  one('#prevPage').disabled=page===1
-  one('#nextPage').disabled=page===guidePages.length
+  limitButtons(one('#prevPage'),one('#nextPage'),page===1,page===guidePages.length)
   const links=one('.page-links')
   const restoreFocus=links.contains(document.activeElement)
   links.replaceChildren()
@@ -267,14 +302,14 @@ function guide(n){
     if(Array.isArray(dest)){
       b.dataset.zoom=''
       b.setAttribute('aria-label','Agrandir cette illustration')
-      b.onclick=()=>layoutPage(dest)
+      b.onclick=()=>{layoutPage(dest);stage.focus({preventScroll:true})}
     }else{
-      b.setAttribute('aria-label',page===dest?'Vue page':dest+' · '+guidePages[dest-1].title)
-      b.onclick=()=>guide(dest)
+      b.setAttribute('aria-label',page===dest?'Afficher la page entière':dest+' · '+guidePages[dest-1].title)
+      b.onclick=()=>{if(page===dest){zoom=1;layoutPage();stage.focus({preventScroll:true})}else guide(dest)}
     }
     links.appendChild(b)
   }
-  if(restoreFocus && oldPage!==page)stage.focus({preventScroll:true})
+  if(restoreFocus)stage.focus({preventScroll:true})
   zoom=1
   layoutPage()
 }
@@ -288,11 +323,9 @@ one('#nextPage').onclick=()=>guide(page+1)
 one('[data-goto]').onclick=()=>guide(2)
 one('#fit').onclick=()=>{zoom=1;layoutPage()}
 function scale(delta){
-  const x=(stage.scrollLeft+stage.clientWidth/2)/sheet.offsetWidth
-  const y=(stage.scrollTop+stage.clientHeight/2)/sheet.offsetHeight
+  rememberCenter()
   zoom=clamp(zoom+delta,1,4.5)
   layoutPage()
-  stage.scrollTo(x*sheet.offsetWidth-stage.clientWidth/2,y*sheet.offsetHeight-stage.clientHeight/2)
 }
 one('#less').onclick=()=>scale(-.5)
 one('#more').onclick=()=>scale(.5)
@@ -302,8 +335,13 @@ document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return
   const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
   if(!delta || !(reader.open || tour.open)) return
-  if(reader.open && zoom>1 && e.target===stage)return
   e.preventDefault()
+  const enlarged=reader.open && zoom>1 ? stage :
+    tour.open && enlarge.getAttribute('aria-pressed')==='true' ? demoStage : null
+  if(enlarged){
+    enlarged.scrollBy(delta*Math.round(enlarged.clientWidth/4),0)
+    return
+  }
   if(tour.open)showStep(step+delta)
   if(reader.open)guide(page+delta)
 })
