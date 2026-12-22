@@ -49,7 +49,10 @@ const steps=[
   ['dossier','Le dossier de Camille Exemple','La fiche « Conseil contractuel » rassemble la cliente, le tarif de 200 € HT par heure, les documents et l’historique de l’affaire.'],
   ['temps','Une heure et demie de travail','Saisissez la durée ou lancez le chronomètre. Ici, les 90 minutes consacrées à l’analyse du contrat représentent 300 € HT.'],
   ['taches','La prochaine échéance','La relecture de la convention est en retard. L’appel à la cliente est prévu aujourd’hui. Le délai du dossier papier reste à vérifier et à confirmer.'],
+  ['ordinaire','Un mois dans un cas fictif','Dans cet exemple d’appel civil à Paris, la signification du 15 décembre 2026 conduit au 15 janvier 2027. Le calcul sur dossier attend une validation professionnelle.'],
+  ['report','Quand la date tombe à Noël','Dans le second exemple, l’échéance tombe le 25 décembre 2026. Cabinet explique le report au lundi 28, après le jour férié et le week-end. Aucun rappel n’est créé.'],
   ['reglements','Un règlement partiel','Sur les 300 € facturés, Camille a réglé 120 €. Cabinet rattache le paiement au bon état et affiche le solde de 180 € TTC.'],
+  ['excel','Un relevé pour Excel','Depuis le tableau de bord, vérifiez les 100 € HT à facturer et les 180 € TTC à encaisser. Confirmez ensuite l’export CSV dans un dossier local protégé.'],
   ['honoraires','Deux langues, une référence','Retrouvez les versions française et anglaise du même état. La réimpression conserve le numéro EH-2026-0001 et ne modifie aucun solde.'],
   ['documents','Les pièces du dossier','Retrouvez les deux versions Word du même état et les révisions de la convention. Filtrez par dossier ou par langue pour consulter la bonne pièce.']
 ]
@@ -63,9 +66,10 @@ function showFeature(i,collapse=false) {
     one('#f'+j).hidden=!expanded
   }
   const shot=one('.feature-view img')
-  shot.src=screenSrc(i)
-  shot.alt=steps[i][1]+'. '+steps[i][2]
-  for(const b of all('.feature-view [data-demo]')) b.dataset.demo=i
+  const index=Number(features[i].dataset.step ?? i)
+  shot.src=screenSrc(index)
+  shot.alt=steps[index][1]+'. '+steps[index][2]
+  for(const b of all('.feature-view [data-demo]')) b.dataset.demo=index
 }
 features.forEach((b,i)=>b.onclick=()=>showFeature(i,b.getAttribute('aria-expanded')==='true'))
 showFeature(0)
