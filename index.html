@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbf8f2">
-  <meta name="description" content="Cabinet, le logiciel de gestion hors ligne pour les avocats. Suivez un dossier fictif, découvrez deux simulations de délais et exportez les soldes pour Excel.">
+  <meta name="description" content="Cabinet, le logiciel de gestion hors ligne pour les avocats. Découvrez l’agenda, le suivi des délais, les documents Word et les rapports Excel pour les cabinets en France et au Maroc.">
   <meta name="referrer" content="no-referrer">
-  <title>Cabinet · Logiciel de gestion pour avocats</title>
+  <title>Cabinet · Logiciel de gestion pour avocats en France et au Maroc</title>
   <link rel="icon" type="image/svg+xml" href="assets/sceau.svg">
   <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -51,12 +51,12 @@
         <div class="pitch">
           <div class="eyebrow">Logiciel de gestion pour avocats</div>
           <h1 id="headline">Votre cabinet,<br><em>en toute clarté.</em></h1>
-          <p>Suivez vos dossiers, votre temps et vos honoraires dans un seul espace sécurisé, même hors connexion.</p>
+          <p>En France ou au Maroc, suivez vos dossiers, votre agenda et vos honoraires hors connexion.</p>
           <div class="hero-actions flex items-center">
             <button type="button" class="button primary" data-demo="0"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor" stroke-width="1"/></svg>Découvrir l’application</button>
             <button type="button" class="button quiet" data-guide="1"><svg aria-hidden="true"><use href="#book"/></svg>Consulter le manuel</button>
           </div>
-          <small class="edition">Évaluation 0.3.0 · Données fictives uniquement</small>
+          <small class="edition">Évaluation 0.4.0 · Données fictives uniquement</small>
         </div>
       </div>
     </section>
@@ -71,13 +71,14 @@
       <h2>Le quotidien du cabinet, <em>dossier par dossier.</em></h2>
       <div class="feature-grid">
         <div class="feature-list">
-          <div class="feature"><h3><button type="button" aria-expanded="true" aria-controls="f0" data-feature="0"><small>01</small>Tableau de bord<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f0">Consultez les montants à facturer et à encaisser. Filtrez par dossier ou par période avant d’exporter les soldes pour Excel.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f1" data-feature="1"><small>02</small>Clients et dossiers<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f1" hidden>Rassemblez les coordonnées, les parties liées, les pièces et l’historique de chaque affaire dans une fiche unique.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f2" data-feature="2"><small>03</small>Temps passé<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f2" hidden>Lancez le chronomètre ou saisissez la durée d’une diligence. Le montant s’affiche selon le taux horaire du dossier.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f3" data-feature="3"><small>04</small>Tâches et échéances<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f3" hidden>Repérez les retards et préparez les sept prochains jours. Vérifiez chaque échéance sur pièce, puis consignez la date retenue et son motif.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f4" data-feature="4"><small>05</small>Calcul des délais<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f4" hidden>Comparez deux simulations d’appel civil à Paris. Le calcul sur dossier reste désactivé en attendant la validation professionnelle.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f5" data-feature="5" data-step="6"><small>06</small>Honoraires et règlements<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f5" hidden>Rapprochez les diligences d’une facture établie séparément. Enregistrez un règlement partiel et retrouvez le solde du client.</p></div>
-          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f6" data-feature="6" data-step="7"><small>07</small>Export pour Excel<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f6" hidden>Vérifiez les totaux, puis enregistrez un relevé CSV local. Chaque dossier occupe une ligne, avec sa référence et ses deux soldes, sans nom de client.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="true" aria-controls="f0" data-feature="0" data-step="0"><small>01</small>Tableau de bord<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f0">Repérez les tâches du jour et les montants à facturer ou à encaisser. Un clic sur un solde permet de retrouver les écritures.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f1" data-feature="1" data-step="1"><small>02</small>Clients et dossiers<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f1" hidden>Rassemblez les coordonnées, les parties liées, les pièces et l’historique de chaque affaire dans une fiche unique.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f2" data-feature="2" data-step="2"><small>03</small>Temps passé<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f2" hidden>Lancez le chronomètre ou saisissez la durée d’une diligence. Cabinet applique le taux horaire du dossier.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f3" data-feature="3" data-step="7"><small>04</small>Agenda et mobile<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f3" hidden>Planifiez les audiences et les rendez-vous. Échangez un fichier ICS avec votre calendrier ou emportez une copie protégée de l’agenda sur votre téléphone.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f4" data-feature="4" data-step="4"><small>05</small>Tâches et délais<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f4" hidden>Suivez les dates à vérifier. Les simulations détaillent le calcul. Sur dossier, toute proposition exige une règle et un calendrier validés, puis votre confirmation.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f5" data-feature="5" data-step="11"><small>06</small>Finances et Excel<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f5" hidden>Rapprochez les règlements des factures. Consultez les soldes, la TVA et le journal préparatoire dans un classeur Excel à sept feuilles.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f6" data-feature="6" data-step="13"><small>07</small>Relances de paiement<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f6" hidden>Repérez les soldes ouverts selon leur ancienneté. Préparez et relisez un brouillon par facture, en français, anglais ou arabe. Vous décidez de l’envoi.</p></div>
+          <div class="feature"><h3><button type="button" aria-expanded="false" aria-controls="f7" data-feature="7" data-step="15"><small>08</small>Courriers Word<svg aria-hidden="true"><use href="#plus"/></svg></button></h3><p id="f7" hidden>Préparez une demande de pièces, une confirmation de rendez-vous ou un point sur le dossier. Relisez chaque courrier avant de créer la copie Word.</p></div>
         </div>
         <figure class="feature-view">
           <button class="screen-button" type="button" data-demo="0" aria-label="Agrandir cette capture dans la visite guidée">
@@ -85,6 +86,26 @@
           </button>
           <figcaption><span>Cabinet en images · Données fictives</span><button class="text-action" type="button" data-demo="0"><svg aria-hidden="true"><use href="#zoom"/></svg>Agrandir</button></figcaption>
         </figure>
+      </div>
+    </section>
+    <section class="wrap section markets" aria-labelledby="market-title">
+      <div>
+        <div class="eyebrow">À la création du coffre</div>
+        <h2 id="market-title">En France <em>ou au Maroc.</em></h2>
+        <p>Choisissez le pays du cabinet pour fixer la devise et l’heure locale. Vérifiez le taux de TVA applicable à votre activité. Chaque coffre conserve sa devise.</p>
+        <button type="button" class="text-action" data-guide="40"><svg aria-hidden="true"><use href="#book"/></svg>Choisir le pays du cabinet</button>
+      </div>
+      <div class="market-ledger">
+        <div class="languages" role="group" aria-label="Choisir un exemple de pays">
+          <button type="button" aria-pressed="true" data-country="FR">France</button>
+          <button type="button" aria-pressed="false" data-country="MA">Maroc</button>
+        </div>
+        <div aria-live="polite">
+          <p class="market-city">Heure de Paris · EUR</p>
+          <strong class="market-price">300,00 € HT</strong>
+          <p class="market-basis">Exemple fictif de 1 h 30 à 200 € par heure.</p>
+          <button type="button" class="text-action" data-demo="2">Voir la saisie du temps <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
       </div>
     </section>
     <section id="documents" class="documents">
@@ -111,7 +132,7 @@
       <div class="wrap section">
         <div class="eyebrow">Sécurité et confidentialité</div>
         <h2>Vos dossiers restent<br><em>chez vous.</em></h2>
-        <p>Le coffre sécurisé de Cabinet protège vos documents sur votre ordinateur. Il se verrouille après dix minutes d’inactivité. Vous choisissez où conserver vos sauvegardes.</p>
+        <p>Chaque membre utilise son accès personnel, à tour de rôle sur le même poste. Le coffre sécurisé se verrouille après dix minutes d’inactivité. Vous choisissez où conserver vos sauvegardes.</p>
         <button type="button" class="text-action" data-guide="5">Découvrir le coffre <svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
       <svg class="portico" viewBox="0 0 660 430" fill="none" aria-hidden="true">
@@ -128,16 +149,20 @@
         <button type="button" class="text-action" data-guide="1"><svg aria-hidden="true"><use href="#book"/></svg>Consulter le manuel</button>
       </div>
       <div class="answers">
-        <details><summary>À qui s’adresse Cabinet&nbsp;?</summary><p>Cabinet s’adresse aux avocats qui gèrent leurs dossiers sur un poste individuel. La version 0.3.0 est une édition d’évaluation, réservée aux essais sur données fictives.</p></details>
+        <details><summary>À qui s’adresse Cabinet&nbsp;?</summary><p>Cabinet s’adresse aux avocats qui exercent en France ou au Maroc, seuls ou avec une équipe sur un poste partagé. La version 0.4.0 est une édition d’évaluation, réservée aux essais sur données fictives.</p></details>
         <details><summary>Ai-je besoin d’une connexion Internet&nbsp;?</summary><p>L’application s’ouvre dans Chrome à partir d’un fichier local, sans compte en ligne. Cette page présente son fonctionnement à partir de captures d’écran. Elle n’accède à aucun dossier de votre ordinateur.</p></details>
-        <details><summary>Quels documents puis-je générer&nbsp;?</summary><p>Cabinet génère des fichiers Word modifiables. Les conventions d’honoraires sont en français. Les états de diligences sont disponibles en français et en anglais. La facture fiscale est établie séparément.</p></details>
-        <details><summary>Comment consulter mes soldes dans Excel&nbsp;?</summary><p>Sur le tableau de bord, appliquez vos filtres et choisissez «&nbsp;Exporter pour Excel&nbsp;». Le relevé CSV contient la date d’extraction, la référence de chaque dossier et les deux soldes en euros. Modifier la copie dans Excel ne change rien dans Cabinet.</p><button type="button" class="text-action" data-guide="36">Voir les étapes dans le manuel <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
-        <details><summary>Comment Cabinet calcule-t-il une échéance&nbsp;?</summary><p>Deux simulations d’appel civil à Paris montrent le calcul pas à pas, avec et sans report. Elles ne créent aucun rappel. La règle et le calendrier doivent recevoir une validation professionnelle avant tout calcul sur dossier. Dans cette édition, vérifiez la date sur pièce, saisissez-la et confirmez votre choix. Une fois Cabinet fermé, les rappels s’arrêtent.</p><button type="button" class="text-action" data-demo="4">Comparer les deux simulations <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
-        <details><summary>Comment protéger mes copies Word et Excel&nbsp;?</summary><p>Les originaux restent dans le coffre. Les copies Word et les relevés CSV restent lisibles après son verrouillage. Enregistrez-les dans un dossier local protégé, distinct du coffre et des sauvegardes. Supprimez-les après usage.</p></details>
+        <details><summary>Quels documents puis-je générer&nbsp;?</summary><p>Cabinet génère des fichiers Word modifiables. Les conventions d’honoraires sont en français. Les états de diligences sont disponibles en français et en anglais. Les courriers sont proposés en français, anglais et arabe. Vous pouvez également préparer un relevé de compte. La facture fiscale est établie séparément.</p><button type="button" class="text-action" data-guide="47">Créer un courrier Word <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Comment consulter mes soldes dans Excel&nbsp;?</summary><p>Pour un relevé simple en euros ou en dirhams, choisissez «&nbsp;Exporter pour Excel&nbsp;» sur le tableau de bord. Pour le détail mensuel, le journal et la TVA, ouvrez «&nbsp;Finances&nbsp;» puis «&nbsp;Classeur Excel&nbsp;». Modifier la copie CSV ou XLSX ne change rien dans Cabinet.</p><button type="button" class="text-action" data-guide="36">Exporter le CSV <svg aria-hidden="true"><use href="#arrow"/></svg></button><button type="button" class="text-action" data-guide="43">Explorer le classeur <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Comment Cabinet calcule-t-il une échéance&nbsp;?</summary><p>Les simulations montrent les étapes d’un calcul sur des cas fictifs. Pour un dossier à Paris ou à Casablanca, seules les procédures couvertes par une validation professionnelle signée peuvent donner lieu à une proposition. L’avocat doit ensuite vérifier et confirmer la date. Dans l’édition d’évaluation sans visa, saisissez vous-même l’échéance.</p><button type="button" class="text-action" data-demo="4">Comparer les deux simulations <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Puis-je partager le poste avec un collaborateur&nbsp;?</summary><p>Oui. Le responsable gère les accès nominatifs et les rôles. L’assistant peut organiser les rendez-vous et traiter les tâches courantes. Un accès en lecture seule est également disponible. Chaque personne ouvre sa propre session, à tour de rôle.</p><button type="button" class="text-action" data-demo="16">Voir les accès de l’équipe <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Comment recevoir mes rappels une fois Cabinet fermé&nbsp;?</summary><p>Exportez le calendrier au format ICS et importez-le dans un agenda local qui accepte les alertes. C’est cet agenda qui vous avertit. Dans Cabinet, vous pouvez aussi examiner un fichier ICS avant de confirmer les changements. Les échanges se font à votre demande.</p><button type="button" class="text-action" data-guide="42">Transférer son calendrier <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Que puis-je consulter sur mon téléphone&nbsp;?</summary><p>Préparez une copie protégée de votre agenda et transférez-la localement sur un téléphone autorisé. Elle se consulte en lecture seule, hors connexion. Après une modification, préparez une nouvelle copie.</p><button type="button" class="text-action" data-demo="8">Voir la préparation de l’agenda mobile <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Les relances partent-elles automatiquement&nbsp;?</summary><p>Cabinet prépare des brouillons individuels à partir des soldes ouverts. Vous vérifiez le destinataire et le texte avant d’exporter chaque message au format EML. Vous effectuez l’envoi dans votre messagerie.</p><button type="button" class="text-action" data-guide="44">Préparer une relance <svg aria-hidden="true"><use href="#arrow"/></svg></button></details>
+        <details><summary>Comment protéger mes copies Word et Excel&nbsp;?</summary><p>Les copies Word, les relevés CSV, les classeurs Excel et les brouillons de relance restent lisibles après son verrouillage. Enregistrez-les dans un dossier local protégé, distinct du coffre et des sauvegardes. Supprimez-les après usage.</p></details>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Cabinet, retour en haut"><span class="monogram" aria-hidden="true">C</span>Cabinet</a><span>Version 0.3.0 · Évaluation sur données fictives</span>
+  <footer><div class="wrap"><a href="#accueil" class="brand" aria-label="Cabinet, retour en haut"><span class="monogram" aria-hidden="true">C</span>Cabinet</a><span>Version 0.4.0 · Évaluation sur données fictives</span>
     <button type="button" data-demo="0" class="text-action">Revoir la démonstration <svg aria-hidden="true"><use href="#arrow"/></svg></button>
   </div></footer>
 
@@ -147,7 +172,7 @@
     </div>
     <div class="demo-stage"><button type="button" aria-label="Agrandir la capture" aria-pressed="false"><img alt="" width="2760" height="1800"><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></button></div>
     <div class="demo-meta"><div aria-live="polite"><h3></h3><p></p></div></div>
-    <div class="demo-controls"><button type="button" class="icon-button" id="back" aria-label="Étape précédente"><svg class="backwards" aria-hidden="true"><use href="#chevron"/></svg></button><div class="step-nav" role="group" aria-label="Étapes de la visite"></div><button type="button" id="next" class="button primary"><span>Suivant</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+    <div class="demo-controls"><button type="button" class="icon-button" id="back" aria-label="Étape précédente"><svg class="backwards" aria-hidden="true"><use href="#chevron"/></svg></button><select class="step-nav" aria-label="Choisir une étape de la visite"></select><button type="button" id="next" class="button primary"><span>Suivant</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
   </dialog>
 
   <dialog id="reader" aria-labelledby="guide-title">

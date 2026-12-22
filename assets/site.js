@@ -45,16 +45,96 @@ window.addEventListener('scroll',currentSection,{passive:true})
 currentSection()
 
 const steps=[
-  ['tableau','La journée en un regard','Sur ce tableau de bord fictif, 100 € HT restent à facturer et 180 € TTC à encaisser. L’agenda réunit les tâches du jour et les échéances à confirmer.'],
-  ['dossier','Le dossier de Camille Exemple','La fiche « Conseil contractuel » rassemble la cliente, le tarif de 200 € HT par heure, les documents et l’historique de l’affaire.'],
-  ['temps','Une heure et demie de travail','Saisissez la durée ou lancez le chronomètre. Ici, les 90 minutes consacrées à l’analyse du contrat représentent 300 € HT.'],
-  ['taches','La prochaine échéance','La relecture de la convention est en retard. L’appel à la cliente est prévu aujourd’hui. Le délai du dossier papier reste à vérifier et à confirmer.'],
-  ['ordinaire','Un mois dans un cas fictif','Dans cet exemple d’appel civil à Paris, la signification du 15 décembre 2026 conduit au 15 janvier 2027. Le calcul sur dossier attend une validation professionnelle.'],
-  ['report','Quand la date tombe à Noël','Dans le second exemple, l’échéance tombe le 25 décembre 2026. Cabinet explique le report au lundi 28, après le jour férié et le week-end. Aucun rappel n’est créé.'],
-  ['reglements','Un règlement partiel','Sur les 300 € facturés, Camille a réglé 120 €. Cabinet rattache le paiement au bon état et affiche le solde de 180 € TTC.'],
-  ['excel','Un relevé pour Excel','Depuis le tableau de bord, vérifiez les 100 € HT à facturer et les 180 € TTC à encaisser. Confirmez ensuite l’export CSV dans un dossier local protégé.'],
-  ['honoraires','Deux langues, une référence','Retrouvez les versions française et anglaise du même état. La réimpression conserve le numéro EH-2026-0001 et ne modifie aucun solde.'],
-  ['documents','Les pièces du dossier','Retrouvez les deux versions Word du même état et les révisions de la convention. Filtrez par dossier ou par langue pour consulter la bonne pièce.']
+  [
+    "tableau",
+    "La journée en un regard",
+    "Sur ce tableau de bord fictif, 100 € HT restent à facturer et 180 € TTC à encaisser. L’agenda réunit les tâches du jour et les échéances à confirmer."
+  ],
+  [
+    "dossier",
+    "Le dossier de Camille Exemple",
+    "La fiche « Conseil contractuel » rassemble la cliente, le tarif de 200 € HT par heure, les documents et l’historique de l’affaire."
+  ],
+  [
+    "temps",
+    "Une heure et demie de travail",
+    "Saisissez la durée ou lancez le chronomètre. Ici, les 90 minutes consacrées à l’analyse du contrat représentent 300 € HT."
+  ],
+  [
+    "taches",
+    "La prochaine échéance",
+    "La relecture de la convention est en retard. L’appel à la cliente est prévu aujourd’hui. Le délai du dossier papier reste à vérifier et à confirmer."
+  ],
+  [
+    "ordinaire",
+    "Un mois dans un cas fictif",
+    "Dans cet exemple d’appel civil à Paris, la signification du 15 décembre 2026 conduit au 15 janvier 2027. Le calcul sur dossier exige une validation professionnelle."
+  ],
+  [
+    "report",
+    "Quand la date tombe à Noël",
+    "Dans cette simulation, Cabinet explique le report au lundi 28 décembre 2026, après le jour férié et le week-end. Aucun rappel n’est créé."
+  ],
+  [
+    "visa",
+    "Une validation avant le calcul",
+    "L’avocat vérifie la procédure et le calendrier. Seule une édition validée pour le coffre concerné peut proposer une date. Toute échéance reste à confirmer."
+  ],
+  [
+    "agenda",
+    "Une audience dans l’agenda",
+    "Planifiez les rendez-vous et les audiences. Pour retrouver les alertes dans votre agenda local, exportez un fichier ICS et vérifiez son import."
+  ],
+  [
+    "mobile",
+    "Votre agenda à emporter",
+    "Choisissez la période et vérifiez le contenu de la copie protégée. Transférez-la localement sur votre téléphone. La consultation est en lecture seule."
+  ],
+  [
+    "honoraires",
+    "Deux langues, une référence",
+    "Retrouvez les versions française et anglaise du même état. La réimpression conserve sa référence et ne modifie aucun solde."
+  ],
+  [
+    "reglements",
+    "Un règlement partiel",
+    "Sur les 300 € facturés, Camille a réglé 120 €. Cabinet rattache le paiement au bon état et affiche le solde de 180 € TTC."
+  ],
+  [
+    "finance",
+    "Des mouvements aux soldes",
+    "Comparez vos facturations et vos encaissements. Vérifiez la TVA, rapprochez les factures et retrouvez les écritures dans le classeur Excel."
+  ],
+  [
+    "excel",
+    "Un relevé pour Excel",
+    "Pour un relevé simple, vérifiez les 100 € HT à facturer et les 180 € TTC à encaisser. Confirmez ensuite l’export CSV dans un dossier local protégé."
+  ],
+  [
+    "relance",
+    "Un rappel adapté au client",
+    "Relisez le solde et le texte du brouillon dans la langue choisie. L’export EML vous laisse le contrôle de l’envoi."
+  ],
+  [
+    "documents",
+    "Les pièces du dossier",
+    "Retrouvez les deux versions Word du même état et les révisions de la convention. Filtrez par dossier ou par langue pour consulter la bonne pièce."
+  ],
+  [
+    "courriers",
+    "Préparer un courrier",
+    "Choisissez le dossier, le modèle et la langue. Personnalisez le texte et contrôlez l’aperçu avant d’exporter un fichier Word."
+  ],
+  [
+    "equipe",
+    "Des accès nominatifs",
+    "Attribuez à chacun un rôle adapté à sa mission. Sur ce poste, les membres du cabinet se connectent à tour de rôle."
+  ],
+  [
+    "maroc",
+    "Un exemple à Casablanca",
+    "Dans ce coffre marocain, le tarif horaire fictif est de 1 200 MAD. Pour 1 h 30 de travail, la saisie indique 1 800 MAD HT."
+  ]
 ]
 const screenSrc=i=>'assets/ecrans/'+steps[i][0]+'.png'
 const features=all('[data-feature]')
@@ -71,7 +151,17 @@ function showFeature(i,collapse=false) {
   shot.alt=steps[index][1]+'. '+steps[index][2]
   for(const b of all('.feature-view [data-demo]')) b.dataset.demo=index
 }
-features.forEach((b,i)=>b.onclick=()=>showFeature(i,b.getAttribute('aria-expanded')==='true'))
+features.forEach((b,i)=>{
+  b.onclick=()=>showFeature(i,b.getAttribute('aria-expanded')==='true')
+  // The full preview sits above the list on narrow screens.
+  const view=document.createElement('button')
+  view.type='button'
+  view.className='feature-open'
+  view.dataset.demo=b.dataset.step
+  view.textContent='Voir cette étape de la visite'
+  view.setAttribute('aria-label',view.textContent+' · '+steps[Number(b.dataset.step)][1])
+  one('#f'+i).append(view)
+})
 showFeature(0)
 for(const b of all('[data-lang]')) b.onclick=()=>{
   const english=b.dataset.lang==='en'
@@ -81,6 +171,15 @@ for(const b of all('[data-lang]')) b.onclick=()=>{
   one('.example').textContent=english?'Contract review · €300.00':'Analyse du contrat · 300,00 € TTC'
   one('.example').lang=b.dataset.lang
   for(const option of all('[data-lang]'))option.setAttribute('aria-pressed',String(option===b))
+}
+
+for(const b of all('[data-country]')) b.onclick=()=>{
+  const morocco=b.dataset.country==='MA'
+  for(const option of all('[data-country]'))option.setAttribute('aria-pressed',String(option===b))
+  one('.market-city').textContent=morocco?'Heure de Casablanca · MAD':'Heure de Paris · EUR'
+  one('.market-price').textContent=morocco?'1.800,00 MAD HT':'300,00 € HT'
+  one('.market-basis').textContent=morocco?'Exemple fictif de 1 h 30 à 1 200 MAD par heure.':'Exemple fictif de 1 h 30 à 200 € par heure.'
+  one('.market-ledger [data-demo]').dataset.demo=morocco?'17':'2'
 }
 
 // Both views use native modal semantics, including focus isolation and Escape.
@@ -94,16 +193,9 @@ for(const dialog of [tour, reader]) {
 }
 const demoStage=one('.demo-stage'), enlarge=one('button',demoStage)
 let step=0
-const stepButtons=steps.map((s,i)=>{
-  const b=document.createElement('button')
-  b.type='button'
-  b.textContent=i+1
-  b.title=s[1]
-  b.setAttribute('aria-label','Étape '+(i+1)+' sur '+steps.length+' · '+s[1])
-  b.onclick=()=>showStep(i)
-  one('.step-nav').append(b)
-  return b
-})
+const stepInput=one('.step-nav')
+steps.forEach((s,i)=>stepInput.add(new Option((i+1)+' / '+steps.length+' · '+s[1],i)))
+stepInput.onchange=()=>showStep(Number(stepInput.value))
 function zoomDemo(on) {
   enlarge.setAttribute('aria-pressed',String(on))
   enlarge.setAttribute('aria-label', on?'Réduire la capture':'Agrandir la capture')
@@ -121,10 +213,7 @@ function showStep(i){
   one('.demo-meta p').textContent=desc
   one('#back').disabled=!step
   one('#next span').textContent=step===steps.length-1?'Terminer':'Suivant'
-  for(const [j,b] of stepButtons.entries()) {
-    if(j===step)b.setAttribute('aria-current','step')
-    else b.removeAttribute('aria-current')
-  }
+  stepInput.value=String(step)
 }
 for(const b of all('[data-demo]')) b.onclick=()=>{
   tour.showModal()
